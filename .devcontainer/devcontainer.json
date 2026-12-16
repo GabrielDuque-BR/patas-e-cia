@@ -1,0 +1,5 @@
+{
+  "name": "Projeto PHP",
+  "image": "mcr.microsoft.com/devcontainers/php:1-8.3-bookworm",
+  "forwardPorts": [8000]
+}
