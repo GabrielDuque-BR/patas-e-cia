@@ -1,5 +1,14 @@
 {
-  "name": "Projeto PHP",
+  "name": "Patas & Cia - PHP",
   "image": "mcr.microsoft.com/devcontainers/php:1-8.3-bookworm",
-  "forwardPorts": [8000]
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Site Patas & Cia",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/iniciar.sh"
 }
