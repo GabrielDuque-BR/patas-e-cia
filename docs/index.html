@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patas &amp; Cia — Cuidado animal</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f3ea; font: 16px Arial,sans-serif; color: #204d43; }
+header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:12px 4%; background:#204d43; color:white; }
+header small { line-height:1.5; }
+button { font:inherit; background:white; color:#204d43; border:0; border-radius:8px; padding:8px 12px; cursor:pointer; }
+#status { padding:24px; text-align:center; }
+iframe { display:block; width:100%; height:calc(100dvh - 62px); border:0; background:#f7f3ea; }
+[hidden] { display:none!important; }
+</style>
+</head>
+<body>
+<header><small>🐾 Patas &amp; Cia • PHP no navegador • Dados de teste locais</small><button id="limpar">Limpar dados de teste</button></header>
+<p id="status" role="status">Carregando o PHP. Aguarde a inicialização do site.</p>
+<iframe id="site" title="Site Patas &amp; Cia" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+<noscript>Ative o JavaScript para executar PHP no navegador.</noscript>
+<script type="module" src="motor.mjs"></script>
+</body>
+</html>
