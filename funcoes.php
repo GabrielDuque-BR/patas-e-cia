@@ -1,10 +1,16 @@
 <?php
 // Funções alternativas se o PHP não tiver mbstring.
 if (!function_exists('mb_strlen')) {
-    function mb_strlen($texto) { return preg_match_all('/./us', $texto); }
+    function mb_strlen($texto) {
+        return preg_match_all('/./us', $texto);
+    }
 }
 if (!function_exists('mb_strtolower')) {
-    function mb_strtolower($texto) { return strtolower(strtr($texto, ['Á'=>'á','É'=>'é','Í'=>'í','Ó'=>'ó','Ú'=>'ú','Ã'=>'ã','Õ'=>'õ','Ç'=>'ç','Ê'=>'ê','Ô'=>'ô','À'=>'à','Â'=>'â','Ä'=>'ä','È'=>'è','Ë'=>'ë','Ì'=>'ì','Î'=>'î','Ï'=>'ï','Ò'=>'ò','Ö'=>'ö','Ù'=>'ù','Û'=>'û','Ü'=>'ü'])); }
+    function mb_strtolower($texto) {
+        $maiusculas = ['Á', 'À', 'Â', 'Ã', 'Ä', 'É', 'È', 'Ê', 'Ë', 'Í', 'Ì', 'Î', 'Ï', 'Ó', 'Ò', 'Ô', 'Õ', 'Ö', 'Ú', 'Ù', 'Û', 'Ü', 'Ç'];
+        $minusculas = ['á', 'à', 'â', 'ã', 'ä', 'é', 'è', 'ê', 'ë', 'í', 'ì', 'î', 'ï', 'ó', 'ò', 'ô', 'õ', 'ö', 'ú', 'ù', 'û', 'ü', 'ç'];
+        return strtolower(str_replace($maiusculas, $minusculas, $texto));
+    }
 }
 // Deixa o texto minúsculo e sem acentos.
 function normalizarTexto($texto) {
@@ -25,19 +31,26 @@ function formatarPreco($valor) {
 }
 // Lê os registros do arquivo.
 function lerJson($arquivo) {
-    if (!file_exists($arquivo)) { return []; }
+    if (!file_exists($arquivo)) {
+        return [];
+    }
     return json_decode(file_get_contents($arquivo), true) ?? [];
 }
 function salvarJson($arquivo, $lista) {
-    if (!is_dir('dados')) { mkdir('dados'); }
-    // Evita duas gravações ao mesmo tempo.
-    return file_put_contents($arquivo, json_encode($lista, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX) !== false;
+    if (!is_dir('dados')) {
+        mkdir('dados');
+    }
+    $json = json_encode($lista, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    // LOCK_EX evita que duas gravações escrevam ao mesmo tempo.
+    return file_put_contents($arquivo, $json, LOCK_EX) !== false;
 }
 function buscarJson($url) {
-    // Espera no máximo três segundos pela API.
-    $contexto = stream_context_create(['http'=>['timeout'=>3]]);
-    $texto = @file_get_contents($url, false, $contexto);
-    if ($texto === false) { return null; }
+    // Limita a espera da API para o site não ficar travado.
+    ini_set('default_socket_timeout', '3');
+    $texto = @file_get_contents($url);
+    if ($texto === false) {
+        return null;
+    }
     return json_decode($texto, true);
 }
 function dataBR($data) {
@@ -63,7 +76,9 @@ function responder($mensagem, $servicos) {
         return 'Funcionamos de segunda a sábado, das 8h às 18h.';
     } elseif ($p === '2' || str_contains($p, 'preco')) {
         $resposta = "Confira nossos preços:\n";
-        foreach ($servicos as $s) { $resposta .= $s['nome'] . ': ' . formatarPreco($s['preco']) . "\n"; }
+        foreach ($servicos as $s) {
+            $resposta .= $s['nome'] . ': ' . formatarPreco($s['preco']) . "\n";
+        }
         return $resposta;
     } elseif ($p === '3' || str_contains($p, 'endereco')) {
         return 'Rua das Flores, 120 - São Paulo/SP (endereço fictício do projeto).';

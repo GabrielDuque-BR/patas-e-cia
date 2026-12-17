@@ -12,7 +12,7 @@ $servico = $_POST['servico'] ?? $_GET['servico'] ?? '';
 $horario = $_POST['horario'] ?? '';
 $horarios = [];
 for ($h = 8; $h <= 17; $h++) {
-    $horarios[] = sprintf('%02d:00', $h);
+    $horarios[] = str_pad($h, 2, '0', STR_PAD_LEFT) . ':00';
 }
 
 // Confere se o dia é válido.
@@ -51,7 +51,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($pet === '') {
         $erros[] = 'Informe o nome do pet.';
     }
-    if (!in_array($servico, array_column($servicos, 'nome'))) {
+    // Confere se o serviço escolhido está na lista.
+    $servicoValido = false;
+    foreach ($servicos as $s) {
+        if ($servico === $s['nome']) {
+            $servicoValido = true;
+        }
+    }
+    if (!$servicoValido) {
         $erros[] = 'Escolha um serviço válido.';
     }
     if (!in_array($horario, $horarios)) {
