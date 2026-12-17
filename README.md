@@ -8,12 +8,3 @@ Projeto acadêmico de Programação Web II. Pet shop fictício feito com PHP, HT
 ## Funcionalidades
 Catálogo com busca, agendamentos, contato, painel administrativo, consulta de CEP, temperatura e atendimento virtual.
 
-## Observações
-- Use apenas dados fictícios: o painel tem credenciais de demonstração.
-- O GitHub Pages não executa PHP.
-- O endereço público do Codespaces só funciona enquanto o ambiente estiver ativo. A utilização está sujeita à cota e às configurações da conta.
-- As APIs dependem de internet. O verificador automático do professor ainda precisa ser executado.
-- Informe ao professor o auxílio recebido no desenvolvimento.
-
-## Versão para o GitHub Pages (experimental)
-Os arquivos na pasta `docs` executam o PHP no navegador via WebAssembly. Consulte `docs/LEIA-ME.md` para publicação e testes. Os registros e a sessão são locais; use dados fictícios. Não substitui um servidor PHP para produção.
