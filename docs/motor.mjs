@@ -106,10 +106,12 @@ function lerNoNavegador($arquivo, ...$opcoes) {
     return file_get_contents($arquivo, ...$opcoes);
 }
 chdir('/patas');
+// Separa as variáveis do motor das variáveis de cada página.
+function executarPagina($arquivo) { require $arquivo; }
 $destino = null;
 $erro = null;
 try {
-    require '/patas/' . $estado['pagina'];
+    executarPagina('/patas/' . $estado['pagina']);
 } catch (FimDaPagina $fim) {
 } catch (Throwable $falha) {
     $erro = $falha->getMessage();
