@@ -50,16 +50,10 @@ O objetivo é facilitar a consulta dos serviços, o agendamento de atendimentos 
 - E-mail: `admin@patasecia.com`
 - Senha: `senha123`
 
-## Como executar
+## Como acessar
 
-A demonstração online está no GitHub Pages. Nela, o PHP é executado no navegador por um motor WebAssembly. Os dados de teste ficam no próprio navegador e podem ser apagados pelo botão **Limpar dados de teste**. Por isso, não são compartilhados entre computadores.
+O projeto está disponível online pelo GitHub Pages.
 
-Para executar o PHP normalmente, abra o terminal na pasta do projeto, com PHP 8 instalado, e digite:
+[Acessar o site Patas & Cia](https://gabrielduque-br.github.io/patas-e-cia/?v=3)
 
-```bash
-php -S localhost:8000 router.php
-```
-
-Depois acesse `http://localhost:8000`. Os registros serão gravados nos arquivos JSON da pasta `dados/`.
-
-O site é uma demonstração acadêmica, com informações fictícias. Use dados de teste nos formulários.
+Os agendamentos e mensagens da versão online são armazenados no próprio navegador. O site utiliza informações fictícias para fins acadêmicos.
