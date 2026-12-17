@@ -32,11 +32,15 @@ source = {p.name:p.read_text() for p in root.glob('*.php')}
 allcode = '\n'.join(source.values())
 public = ['index.php','servicos.php','agendar.php','contato.php','login.php']
 pages = public + ['admin.php','atendimento.php']
+class RedirectTracker(req.HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, msg, headers, newurl):
+        self.redirected = True
+        return super().redirect_request(request, fp, code, msg, headers, newurl)
 class Page:
     def __init__(self,r,requested):
         self.address=r.geturl()
         self.name=url.urlparse(self.address).path.rsplit('/',1)[-1]
-        self.redirected=self.address != requested
+        self.redirected=tracker.redirected
         self.content=r.read().decode()
         self.dom=BeautifulSoup(self.content,'html.parser')
         self.text=self.dom.get_text(' ',strip=True)
@@ -47,10 +51,12 @@ class Page:
     def error(self): return self.one('.alerta.erro')
 def get(p,**fields):
     target=base+p+('?' + url.urlencode(fields) if fields else '')
+    tracker.redirected=False
     with client.open(target,timeout=15) as r:
         return Page(r,target)
 def post(p,**fields):
     target=base+p
+    tracker.redirected=False
     with client.open(target,url.urlencode(fields).encode(),timeout=15) as r:
         return Page(r,target)
 def booking(**kw):
@@ -67,8 +73,9 @@ def records(name='agendamentos'):
     p=root/'dados'/f'{name}.json'
     return json.loads(p.read_text()) if p.exists() else []
 def clear():
-    global client
-    client=req.build_opener(req.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    global client, tracker
+    tracker=RedirectTracker()
+    client=req.build_opener(req.HTTPCookieProcessor(http.cookiejar.CookieJar()), tracker)
     for f in (root/'dados').glob('*.json'):
         f.unlink()
 def val(p,css):
