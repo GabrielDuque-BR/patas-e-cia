@@ -1,0 +1,21 @@
+name: Verificação técnica isolada
+on:
+  push:
+    branches: [verificacao-tecnica]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP e extensões
+        run: |
+          php -v
+          php -m
+          for arquivo in *.php; do php -l "$arquivo"; done
+      - name: Preparar verificador
+        run: python3 -m pip install --quiet beautifulsoup4
+      - name: Conferir critérios
+        run: python3 testes/roteiro.py
